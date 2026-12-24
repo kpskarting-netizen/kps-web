@@ -152,6 +152,7 @@ async function getSiteContent(){
   try{
     const doc = await getDb().collection("settings").doc("site_content").get();
     siteContent = doc.exists ? (doc.data() || {}) : {};
+    if(siteContent.temporada !== '2027'){ delete siteContent.inscripcion_campos; } // preguntas de la temporada anterior: se ignoran hasta cargar la plantilla 2027
   }catch(err){
     console.error("No se pudo leer la configuración.", err);
     siteContent = {};

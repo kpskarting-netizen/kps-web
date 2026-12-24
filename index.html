@@ -1004,6 +1004,11 @@ async function getKpsSiteContent(){
     if(!db){ kpsSiteContent = {}; return kpsSiteContent; }
     const doc = await db.collection("settings").doc("site_content").get();
     kpsSiteContent = doc.exists ? (doc.data() || {}) : {};
+    // Datos de la temporada anterior: si el administrador todavía no cargó la plantilla 2027, se ignoran
+    // y el sitio muestra el contenido 2027 que ya trae la página.
+    if(kpsSiteContent.temporada !== '2027'){
+      ['hero_eyebrow','hero_title','hero_lead','footer_about','nav_brand_short','nav_brand_long','categorias','calendario','puntuaciones','proxima_fecha'].forEach(k=>{ delete kpsSiteContent[k]; });
+    }
   }catch(err){
     console.error("KPS: no se pudo leer el contenido del panel de administrador.", err);
     kpsSiteContent = {};
@@ -1039,7 +1044,7 @@ function kpsEsc(str){
  *   directamente en rifa.html, conectado a Firebase)
  */
 const KPS_SPONSORS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ8gnwyPPA6Ng6s1sIVQ8SRRbeG_dUVZhQrXZtGMlO8pYjo3sviyCQ-Peg7UYbFBRJJtXJTUg1KAi_i/pub?gid=1215558030&single=true&output=csv';
-const KPS_CONFIG_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ8gnwyPPA6Ng6s1sIVQ8SRRbeG_dUVZhQrXZtGMlO8pYjo3sviyCQ-Peg7UYbFBRJJtXJTUg1KAi_i/pub?gid=1247441229&single=true&output=csv';
+const KPS_CONFIG_CSV_URL = ''; // planilla de 2026 desactivada: la fuente es el administrador
 
 function kpsRenderSponsors(sponsors){
   const track = document.getElementById('sponsorLogoRow');
@@ -1101,7 +1106,7 @@ document.addEventListener('DOMContentLoaded', kpsLoadConfig);
  * Pestaña "calendario": columnas  numero | fechas | estado | nota
  * estado: escribí "Corrida", "Próxima", "A disputarse" o "A definir"
  */
-const KPS_CALENDAR_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ8gnwyPPA6Ng6s1sIVQ8SRRbeG_dUVZhQrXZtGMlO8pYjo3sviyCQ-Peg7UYbFBRJJtXJTUg1KAi_i/pub?gid=1107315949&single=true&output=csv';
+const KPS_CALENDAR_CSV_URL = ''; // planilla de 2026 desactivada: la fuente es el administrador
 
 function kpsEstadoClase(estado){
   const e = String(estado || '').trim().toLowerCase();
@@ -1176,7 +1181,7 @@ document.addEventListener('DOMContentLoaded', kpsLoadCalendar);
  * ============ CATEGORÍAS ============
  * Pestaña "categorias": columnas  orden | nombre | descripcion | etiqueta
  */
-const KPS_CATEGORIES_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ8gnwyPPA6Ng6s1sIVQ8SRRbeG_dUVZhQrXZtGMlO8pYjo3sviyCQ-Peg7UYbFBRJJtXJTUg1KAi_i/pub?gid=1843181427&single=true&output=csv';
+const KPS_CATEGORIES_CSV_URL = ''; // planilla de 2026 desactivada: la fuente es el administrador
 
 function kpsRenderCategories(rows){
   const html = rows.map(r => `
@@ -1213,7 +1218,7 @@ document.addEventListener('DOMContentLoaded', kpsLoadCategories);
  * Pestaña "puntuaciones": columnas  categoria | posicion | piloto | equipo | localidad | puntos
  * Las pestañas de categoría en el sitio se generan solas según lo que escribas en "categoria".
  */
-const KPS_STANDINGS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ8gnwyPPA6Ng6s1sIVQ8SRRbeG_dUVZhQrXZtGMlO8pYjo3sviyCQ-Peg7UYbFBRJJtXJTUg1KAi_i/pub?gid=1392328054&single=true&output=csv';
+const KPS_STANDINGS_CSV_URL = ''; // planilla de 2026 desactivada: la fuente es el administrador
 
 function kpsApplyStandingsRows(rowsArray){
   const grouped = {};
