@@ -480,6 +480,15 @@ footer{border-radius:32px 32px 0 0;}
 .sponsor-marquee-track img{height:auto;width:auto;max-width:100%;max-height:110px;object-fit:contain;}
 .sponsor-marquee.is-animated .sponsor-marquee-track{animation-duration:40s;}
 @media(max-width:700px){.sponsor-strip{padding:34px 20px;}.sponsor-marquee{margin:24px -20px 0;}.sponsor-marquee-track .sp-tile,.sponsor-marquee-track .logo-slot{width:200px;height:120px;}.sponsor-marquee-track img{max-height:84px;}}
+
+/* --- campeones 2026 --- */
+.champs{background:#12141a;color:#fff;}
+.champs .section-head h2{color:#fff;}.champs .section-head p{color:#c7c9ce;}.champs .kicker{color:#ff8b93;}
+.champs-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+.champ-photo{border-radius:var(--r);overflow:hidden;background:#1d2026;position:relative;}
+.champ-photo img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform .5s;}
+.champ-photo:hover img{transform:scale(1.05);}
+@media(max-width:900px){.champs-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;}.champ-photo{flex:none;width:70%;scroll-snap-align:center;}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -681,7 +690,7 @@ footer{border-radius:32px 32px 0 0;}
     <div class="section-head">
       <span class="kicker">Tabla de posiciones</span>
       <h2>Puntuaciones al día de la fecha.</h2>
-      <p>Elegí una categoría o campeonato para ver el acumulado. Se actualiza después de cada fecha.</p>
+      <p>El campeonato arranca el 27 y 28 de febrero. Acá vas a ver el acumulado de cada categoría y campeonato, actualizado después de cada fecha.</p>
     </div>
     <div class="board">
       <div class="board-tabs" id="boardTabs">
@@ -866,6 +875,25 @@ footer{border-radius:32px 32px 0 0;}
 
 <!-- ============ CONTACTO ============ -->
 
+
+<!-- ============ CAMPEONES 2026 ============ -->
+<section id="campeones" class="champs">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Temporada 2026</span>
+      <h2>Los campeones de la etapa regular.</h2>
+      <p>Ellos abrieron el camino. En 2027 hay nuevos títulos en juego: ¿te animás a pelear por el próximo?</p>
+    </div>
+    <div class="champs-row">
+      <div class="champ-photo"><img src="fotos/campeon-1.jpg" loading="lazy" alt="Ganador de la etapa regular 2026 de Karting Pro Series"></div>
+      <div class="champ-photo"><img src="fotos/campeon-2.jpg" loading="lazy" alt="Ganador de la etapa regular 2026 de Karting Pro Series"></div>
+      <div class="champ-photo"><img src="fotos/campeon-3.jpg" loading="lazy" alt="Ganador de la etapa regular 2026 de Karting Pro Series"></div>
+      <div class="champ-photo"><img src="fotos/campeon-4.jpg" loading="lazy" alt="Ganador de la etapa regular 2026 de Karting Pro Series"></div>
+      <div class="champ-photo"><img src="fotos/campeon-5.jpg" loading="lazy" alt="Ganador de la etapa regular 2026 de Karting Pro Series"></div>
+    </div>
+    <div class="hero-actions" style="margin-top:34px;"><a href="inscripcion.html" class="btn btn-red">Quiero ser el próximo campeón</a></div>
+  </div>
+</section>
 <!-- ============ GALERÍA ============ -->
 <section id="galeria" style="background:var(--white);">
   <div class="wrap">
@@ -1207,6 +1235,8 @@ function kpsApplyStandingsRows(rowsArray){
 }
 
 async function kpsLoadStandings(){
+  // Antes de la 1ª fecha (27/02/2027) no se muestra ninguna posición, aunque haya datos viejos guardados.
+  if(new Date() < new Date('2027-02-27T00:00:00-03:00')) return;
   const site = await getKpsSiteContent();
   if(Array.isArray(site.puntuaciones) && site.puntuaciones.length){
     if(kpsApplyStandingsRows(site.puntuaciones)) return;
@@ -1266,7 +1296,7 @@ let standings = {
 function renderBoard(cat){
   const body = document.getElementById('boardBody');
   body.innerHTML = '';
-  if(!(standings[cat]||[]).length){ body.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#9EA1A8;padding:26px;">Todavía no hay puntajes cargados. La temporada arranca el 27 y 28 de febrero.</td></tr>'; return; }
+  if(!(standings[cat]||[]).length){ body.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#9EA1A8;padding:26px;">Las posiciones se publican después de la 1ª fecha: 27 y 28 de febrero de 2027.</td></tr>'; return; }
   standings[cat].forEach(row => {
     const tr = document.createElement('tr');
     tr.className = row[0] === '1' ? 'p1' : row[0] === '2' ? 'p2' : row[0] === '3' ? 'p3' : '';
