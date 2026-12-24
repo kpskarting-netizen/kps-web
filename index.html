@@ -469,6 +469,17 @@ footer{border-radius:32px 32px 0 0;}
 .brand-logo img{display:block;height:46px;width:auto;}
 .foot-logo img{display:block;height:48px;width:auto;}
 @media(max-width:700px){.brand-logo img{height:38px;}}
+
+/* --- sponsors más grandes --- */
+.sponsor-strip{padding:44px 36px 40px;}
+.sponsor-marquee{margin:30px -36px 0;padding:26px 0;border-color:var(--paper-2);}
+.sponsor-marquee-track{gap:24px;padding-left:24px;}
+.sponsor-marquee-track .sp-tile,.sponsor-marquee-track .logo-slot{flex:none;width:260px;height:150px;border-radius:18px;display:flex;align-items:center;justify-content:center;padding:18px 22px;}
+.sponsor-marquee-track .sp-tile{background:#fff;border:1px solid var(--paper-2);box-shadow:0 8px 22px -14px rgba(21,23,28,.35);}
+.sponsor-marquee-track .sp-tile a{display:flex;width:100%;height:100%;align-items:center;justify-content:center;}
+.sponsor-marquee-track img{height:auto;width:auto;max-width:100%;max-height:110px;object-fit:contain;}
+.sponsor-marquee.is-animated .sponsor-marquee-track{animation-duration:40s;}
+@media(max-width:700px){.sponsor-strip{padding:34px 20px;}.sponsor-marquee{margin:24px -20px 0;}.sponsor-marquee-track .sp-tile,.sponsor-marquee-track .logo-slot{width:200px;height:120px;}.sponsor-marquee-track img{max-height:84px;}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -926,6 +937,7 @@ footer{border-radius:32px 32px 0 0;}
     </div>
     <div class="foot-bottom">
       <span>© 2027 Karting Pro Series. Todos los derechos reservados.</span>
+      <span style="opacity:.55">Versión 2027.1</span>
       <span>Sitio desarrollado para KPS.</span>
     </div>
   </div>
@@ -1005,7 +1017,7 @@ function kpsRenderSponsors(sponsors){
   const track = document.getElementById('sponsorLogoRow');
   const single = sponsors.map(s => {
     const img = `<img src="${kpsEsc(s.logo_url)}" alt="${kpsEsc(s.nombre || 'Sponsor de KPS')}">`;
-    return s.link ? `<a href="${kpsEsc(s.link)}" target="_blank" rel="noopener">${img}</a>` : img;
+    return `<div class="sp-tile">${s.link ? `<a href="${kpsEsc(s.link)}" target="_blank" rel="noopener">${img}</a>` : img}</div>`;
   }).join('');
   // Se duplica la lista para que el desplazamiento sea continuo, sin salto al reiniciar.
   track.innerHTML = single + single;
@@ -1041,7 +1053,7 @@ function kpsApplyLogo(url){
 
 async function kpsLoadConfig(){
   const site = await getKpsSiteContent();
-  if(site.header_logo){ kpsApplyLogo(site.header_logo); return; }
+  // El logo oficial (logo-kps-blanco.png) es fijo: se ignora cualquier logo viejo guardado en el administrador.
   if(!KPS_CONFIG_CSV_URL || KPS_CONFIG_CSV_URL.includes('PEGA_AQUI')) return;
   try{
     const res = await fetch(KPS_CONFIG_CSV_URL);
@@ -1049,7 +1061,6 @@ async function kpsLoadConfig(){
     const parsed = Papa.parse(await res.text(), { header: true, skipEmptyLines: true });
     const config = {};
     parsed.data.forEach(r => { if(r.clave) config[String(r.clave).trim()] = r.valor; });
-    if(config.header_logo) kpsApplyLogo(config.header_logo);
   }catch(err){
     console.error('KPS: no se pudo cargar la configuración desde Google Sheets.', err);
   }

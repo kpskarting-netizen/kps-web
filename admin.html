@@ -321,7 +321,7 @@ function renderLogoTab(){
   return `
   <div class="card">
     <h2 class="section-title">Logo del encabezado y pie de página</h2>
-    <p class="section-sub">Subí una imagen (PNG o JPG). Se va a mostrar en el menú de arriba y en el pie de página del sitio.</p>
+    <p class="section-sub">El sitio usa ahora el logo oficial KPS Karting Pro Series (archivo logo-kps-blanco.png en GitHub) y ya no toma el que se suba acá. Para cambiarlo, reemplazá ese archivo en GitHub.</p>
     <div class="logo-preview">${logo ? `<img src="${logo}" alt="Logo actual">` : `<span style="color:#999;font-size:.8rem;">Sin logo cargado</span>`}</div>
     <input type="file" accept="image/*" id="logoFile">
     ${logo ? `<button class="btn" id="clearLogo" style="margin-top:10px;">Quitar logo (usar el ícono genérico)</button>` : ""}
