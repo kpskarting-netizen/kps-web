@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Inscripción de pilotos — KPS</title>
-<meta name="description" content="Inscripción de pilotos para el campeonato Karting Provincial Santafesino 2026.">
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<meta name="description" content="Inscripción de pilotos para el campeonato Karting Pro Series 2027.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
 :root{
   --asphalt:#15171C; --red:#C81E2C; --blue:#1C5FA8; --chrome:#E7E9EC;
   --paper:#F3F2EE; --paper-2:#EAE8E1; --ink:#15171C; --ink-soft:#4B4E55; --white:#FFFFFF;
-  --font-display:'Rajdhani',sans-serif; --font-body:'Work Sans',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --font-display:'Archivo',sans-serif; --font-body:'Inter',sans-serif; --font-mono:'Space Grotesk',sans-serif;
 }
 *{box-sizing:border-box;}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);}
@@ -55,16 +55,30 @@ h1{font-size:1.9rem;margin-bottom:8px;}
 .confirm-box.show{display:block;}
 .confirm-box.error{background:#fde8e7;border-color:var(--red);color:#8a1410;}
 footer{text-align:center;padding:30px 20px;color:var(--ink-soft);font-size:.82rem;}
+
+/* ============ REDISEÑO 2027: formas suaves, tipografía nueva ============ */
+:root{--r:18px;--r-sm:12px;--shadow:0 10px 30px -12px rgba(21,23,28,.18);--shadow-lg:0 24px 50px -20px rgba(21,23,28,.35);}
+body{font-feature-settings:"ss01","cv11";}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.02em;line-height:1.08;}
+.mono,.kicker,.tname,.fecha-n,.cat-tag,.status-pill,.chip,.field label,footer h5,.hero-eyebrow{font-family:var(--font-mono);}
+.kicker,.hero-eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:700;}
+.btn{border-radius:999px;font-family:var(--font-display);font-weight:700;letter-spacing:0;padding:14px 28px;}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(0,0,0,.45);}
+.btn-red{background:linear-gradient(135deg,#d9222f,#a8161f);}
+.field input,.field select,.field textarea{border-radius:var(--r-sm);}
+.form-shell,.rule-card,.tier,.sponsor-strip,.yt-banner,.raffle-card,.pay-box,.card{border-radius:var(--r);}
+
+header{border-radius:0 0 22px 22px;}
+.pay-box{box-shadow:var(--shadow);}
+.alias-box{border-radius:var(--r-sm);}
+.prod-card{border-radius:var(--r);overflow:hidden;}
 </style>
 </head>
 <body>
 
 <header>
   <div class="inner">
-    <a href="index.html">
-      <span class="badge"><img id="headerLogo" src="" alt="Logo de KPS" style="display:none;"></span>
-      KPS · Karting Provincial Santafesino
-    </a>
+    <a href="index.html"><img src="logo-kps-blanco.png" alt="KPS Karting Pro Series" style="height:40px;width:auto;display:block;"></a>
   </div>
 </header>
 
@@ -82,12 +96,11 @@ footer{text-align:center;padding:30px 20px;color:var(--ink-soft);font-size:.82re
       <div class="field"><label for="i-categoria">Categoría</label>
         <select id="i-categoria" name="Categoría" required>
           <option value="">Elegí una categoría</option>
-          <option>Escuelita Light</option><option>Cadete</option><option>Menor</option>
-          <option>Standard</option><option>Master</option><option>Sudam Junior</option>
-          <option>Sudam Senior</option><option>125cc 2T Nacional</option><option>125cc 2T Internacional</option>
+          <option>Escuela 110cc</option><option>Juveniles A</option>
+          <option>Mayores B</option><option>Mayores C</option>
         </select>
       </div>
-      <div class="field"><label for="i-equipo">Equipo (opcional)</label><input id="i-equipo" name="Equipo"></div>
+      <div class="field"><label for="i-equipo">Equipo o dupla (opcional)</label><input id="i-equipo" name="Equipo"></div>
       <div class="field"><label for="i-tel">Teléfono / WhatsApp</label><input id="i-tel" name="Teléfono" type="tel" required></div>
       <div class="field"><label for="i-mail">E-mail</label><input id="i-mail" name="E-mail" type="email" required></div>
       <div class="field full"><label for="i-obs">Observaciones</label><textarea id="i-obs" name="Observaciones" placeholder="Kart propio, número anterior de competencia, etc."></textarea></div>
@@ -113,7 +126,7 @@ footer{text-align:center;padding:30px 20px;color:var(--ink-soft);font-size:.82re
   </form>
 </div>
 
-<footer>Karting Provincial Santafesino — <a href="index.html">Volver al sitio</a></footer>
+<footer>Karting Pro Series — <a href="index.html">Volver al sitio</a></footer>
 
 <script>
 const FIREBASE_CONFIG = {
@@ -169,11 +182,6 @@ function buildFieldHtml(row, idx){
 async function loadContent(){
   const site = await getSiteContent();
 
-  if(site.header_logo){
-    const img = document.getElementById('headerLogo');
-    img.src = site.header_logo;
-    img.style.display = 'block';
-  }
   if(site.alias_mp){
     document.getElementById('inscripcionAlias').textContent = site.alias_mp;
   }
